@@ -1,0 +1,156 @@
+cursor = zero;
+objects:
+
+    if (cursor.i) goto upper;
+    test.f = 56;
+    test.i = test.f < y.f;
+    if (!test.i) goto upper;
+    cursor.u = bird-model;
+upper:
+    test.u = bird-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto cull;
+    test.f = 42;
+    test.i = y.f < test.f;
+    if (!test.i) goto headCheck;
+    cursor.u = feet-model;
+    goto loadShape;
+headCheck:
+    test.u = head-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto cull;
+    test.f = 65;
+    test.i = y.f < test.f;
+    if (!test.i) goto cull;
+    test.u = wing-model;
+    test.i = cursor.i < test.i;
+    if (!test.i) goto cull;
+    cursor.u = wing-model;
+    goto loadShape;
+cull:
+    test.u = feet-model;
+    test.i = cursor.i < test.i;
+    if (!test.i) goto loadShape;
+    test.u = cursor.u + stride.u;
+    b = read_word(test.u, 1);
+    test.u = 16;
+    test.u = cursor.u + test.u;
+    e = read_word(test.u, 1);
+    test.f = y.f - b.f;
+    h.f = zero.f - test.f;
+    test.f = fmaxf(test.f, h.f);
+    h.f = 5;
+    e.f = e.f + h.f;
+    test.i = e.f < test.f;
+    if (!test.i) goto loadShape;
+    test.u = 28;
+    cursor.u = cursor.u + test.u;
+    goto next;
+loadShape:
+    a = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    b = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    c = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    d = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    e = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    f = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    h = read_word(cursor.u, 1);
+    cursor.u = cursor.u + stride.u;
+    test.u = bird-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto static;
+    test.u = feet-model;
+    test.i = cursor.i < test.i;
+    if (!test.i) goto legs;
+    test.u = scarf-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto bob;
+    test.u = wing-model;
+    test.i = cursor.i < test.i;
+    if (!test.i) goto bob;
+    test.f = 0.45;
+    test.f = test.f * pedalY.f;
+    b.f = b.f + test.f;
+bob:
+    b.f = b.f + bob.f;
+    goto static;
+legs:
+    ox = pedalX;
+    oy = pedalY;
+    test.i = c.f < zero.f;
+    if (!test.i) goto near;
+    ox.f = zero.f - pedalX.f;
+    oy.f = zero.f - pedalY.f;
+near:
+    test.u = shins-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto foot;
+    oz.f = 0.5;
+    ox.f = ox.f * oz.f;
+    oy.f = oy.f * oz.f;
+    e.f = e.f - oy.f;
+    h.f = h.f - ox.f;
+    h.f = h.f / e.f;
+foot:
+    a.f = a.f + ox.f;
+    b.f = b.f + oy.f;
+static:
+    oy.f = y.f - b.f;
+    test.f = zero.f - oy.f;
+    test.f = fmaxf(test.f, oy.f);
+    test.i = e.f < test.f;
+    if (test.i) goto next;
+    // inverse affine transform into unit ball coordinates
+    h.f = h.f * oy.f;
+    a.f = a.f + h.f;
+    oz.f = 80;
+    ox.f = oz.f * yaw.f;
+    ox.f = x.f - ox.f;
+    ox.f = ox.f - a.f;
+    oz.f = oz.f - c.f;
+    ox.f = ox.f / d.f;
+    oy.f = oy.f / e.f;
+    oz.f = oz.f / f.f;
+    dx.f = yaw.f / d.f;
+    dy = zero;
+    dz.f = -1;
+    dz.f = dz.f / f.f;
+    cx = zero;
+    cy = zero;
+    cz = zero;
+    radius = one;
+    test.f = hit_sphere(ox, dx, cx);
+    cx.i = test.f < zero.f;
+    if (cx.i) goto next;
+    cx.i = test.f < depth.f;
+    if (!cx.i) goto next;
+    depth = test;
+    pigment = read_word(cursor.u, 1);
+    dx = scale3(dx, depth.f);
+    ox = add3(ox, dx);
+    dx.f = -0.42;
+    dy.f = 0.76;
+    dz.f = 0.49;
+    light.f = dot3(ox, dx);
+    dx.f = 0.46;
+    light.f = light.f * dx.f;
+    dx.f = 0.8;
+    light.f = light.f + dx.f;
+next:
+    cursor.u = cursor.u + stride.u;
+    test.u = modelEnd-model;
+    test.i = cursor.i < test.i;
+    if (!test.i) goto finished;
+    test.u = feet-model;
+    test.i = cursor.i < test.i;
+    if (test.i) goto objects;
+    test.f = 52;
+    test.i = y.f < test.f;
+    if (!test.i) goto loadShape;
+finished:
+    if (pigment.i) goto paint;

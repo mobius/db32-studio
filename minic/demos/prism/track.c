@@ -1,0 +1,13 @@
+#include "../../lib/audio/pluck.h"
+void song(void) {
+#include "../../lib/audio/clock.h"
+    tempo(204800, 6400);
+    pluck(0, 128, 0.26, decay.f, 0.225, 0.225);
+    pluck(0, 160, 0.55, envelope.f, 0.12, 0.072);
+    pluck(2, 160, 0.12, envelope.f, 0.036, 0.081);
+    pluck(0, 192, 0.55, decay.f, 0.132, 0.157);
+    pluck(3, 192, 0.1, envelope.f, 0.085, 0.032);
+    pluck(6, 192, 0.1, envelope.f, 0.024, 0.051);
+#include "../../lib/audio/drums.h"
+#include "../../lib/audio/stereo.h"
+}

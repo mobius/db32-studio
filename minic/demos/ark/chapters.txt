@@ -1,0 +1,44 @@
+;FFMETADATA1
+title=TIDAL ARK • 潮汐方舟
+album=Undertow
+comment=DB32 / 3976 bytes / single uninterrupted capture
+[CHAPTER]
+TIMEBASE=1/60
+START=0
+END=752
+title=潮汐港 / Tidal Port
+[CHAPTER]
+TIMEBASE=1/60
+START=752
+END=1776
+title=引力门 / Gravity Gate
+[CHAPTER]
+TIMEBASE=1/60
+START=1776
+END=2800
+title=恒星井 / Stellar Well
+[CHAPTER]
+TIMEBASE=1/60
+START=2800
+END=4080
+title=掠过星环 / Ring Skimmer
+[CHAPTER]
+TIMEBASE=1/60
+START=4080
+END=5104
+title=折叠航道 / Foldspace
+[CHAPTER]
+TIMEBASE=1/60
+START=5104
+END=6128
+title=逆向翻滚 / Inversion
+[CHAPTER]
+TIMEBASE=1/60
+START=6128
+END=7152
+title=再入大气 / Reentry
+[CHAPTER]
+TIMEBASE=1/60
+START=7152
+END=8192
+title=最后一道门 / The Last Gate
