@@ -1,104 +1,185 @@
-# PelicanCoast · DB32 Game Studio
+# DB32 Game Studio
 
-在同一个工作台里写 MiniC、生成 DB32 卡带、对照参考引擎并试玩。项目从 [Sunspin 鹈鹕骑行](docs/SUNSPIN.md) 的手写汇编起步，现有 **9 个 MiniC 视听项目和 1 个实时游戏**。Studio 限制每个卡带文件不超过 **4096 字节，含 32 字节头**。编译器、宿主、依赖和录制视频单独计算。
+**Original project by [Janek Mann](https://github.com/janekm) · [DemoBench website](https://demobench.janekm.com/) · [Original engine](https://github.com/janekm/demobench) · [Agent kit](https://github.com/janekm/demobench-agent-kit)**
 
-## 演示画廊
+**English** · [简体中文](README.zh-CN.md)
 
-[![Sunspin 动画预览，鹈鹕沿海岸骑行](docs/media/sunspin.gif)](docs/media/sunspin.mp4?raw=true)
+DB32 Studio is an independent development environment for Janek Mann’s DB32 fantasy computer. Write a game or an audiovisual demo in MiniC, build a cartridge, then compare its output with the original WebAssembly engine. The entire cartridge, including its 32-byte header, must fit in **4,096 bytes**.
 
-**Sunspin · 海岸骑行**　3695 B　[▶ 观看 8.5 秒有声版](docs/media/sunspin.mp4?raw=true) · [画面静帧](docs/media/sunspin.png) · [MiniC 源码](minic/coast/main.c) · [原始汇编](demo.asm)
+## A one-minute tour
 
-点击下方图片或播放链接打开带音乐的 MP4。Flux Gate 展示自动试玩、碰撞、重开和通关。两部长篇各节选 24 秒，其余为一个完整循环。标注的字节数为卡带大小。
+https://github.com/user-attachments/assets/81f8cca2-b3eb-490e-a356-c045bc5921ef
 
-| 实时与光影 | 空间与节奏 | 场景与入门 |
+The tour opens on the original DemoBench website, then shows our compiler, portable C VM, editor and real-time game controls. The soundtrack is *Abyssal* from *Infinity Engine*.
+
+## Demo gallery
+
+Expand a title to play its video with sound on GitHub. Flux Gate shows a crash, a restart and a winning run. The two long demos have 24-second excerpts. Each shorter demo plays for one loop.
+
+![Sunspin](docs/media/sunspin.gif)
+
+**Sunspin · 3695 B** · [MiniC](minic/coast/main.c) · [Assembly](demo.asm) · [Still](docs/media/sunspin.png)
+
+<details>
+<summary>▶ Sunspin · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/9d710691-a0da-45f1-ace9-a9f980fa13e7
+
+</details>
+
+| Games & graphics | Space & rhythm | Scenes & studies |
 | :---: | :---: | :---: |
-| [![穿越十道门](docs/media/flux.png)](docs/media/flux.mp4?raw=true)<br>**Flux Gate** · 2462 B<br>[▶ 穿越十道门 · 15.2 秒](docs/media/flux.mp4?raw=true) · [源码](minic/demos/flux/main.c) | [![无限引擎](docs/media/infinity.png)](docs/media/infinity.mp4?raw=true)<br>**Infinity Engine** · 3849 B<br>[▶ 无限引擎 · 24 秒](docs/media/infinity.mp4?raw=true) · [源码](minic/demos/infinity/main.c) | [![潮汐方舟](docs/media/ark.png)](docs/media/ark.mp4?raw=true)<br>**Tidal Ark** · 4008 B<br>[▶ 潮汐方舟 · 24 秒](docs/media/ark.mp4?raw=true) · [源码](minic/demos/ark/main.c) |
-| [![发光水母](docs/media/lumen.png)](docs/media/lumen.mp4?raw=true)<br>**Lumen** · 2011 B<br>[▶ 发光水母 · 8.5 秒](docs/media/lumen.mp4?raw=true) · [源码](minic/demos/lumen/main.c) | [![律动柱阵](docs/media/basalt.png)](docs/media/basalt.mp4?raw=true)<br>**Basalt** · 1825 B<br>[▶ 律动柱阵 · 8.5 秒](docs/media/basalt.mp4?raw=true) · [源码](minic/demos/basalt/main.c) | [![反射球体](docs/media/orbit.png)](docs/media/orbit.mp4?raw=true)<br>**Orbit** · 2012 B<br>[▶ 反射球体 · 8.5 秒](docs/media/orbit.mp4?raw=true) · [源码](minic/demos/orbit/main.c) |
-| [![落日山脊](docs/media/afterglow.png)](docs/media/afterglow.mp4?raw=true)<br>**Afterglow** · 2212 B<br>[▶ 落日山脊 · 8.5 秒](docs/media/afterglow.mp4?raw=true) · [源码](minic/demos/afterglow/main.c) | [![棱镜光环](docs/media/prism.png)](docs/media/prism.mp4?raw=true)<br>**Prism** · 1905 B<br>[▶ 棱镜光环 · 4.3 秒](docs/media/prism.mp4?raw=true) · [源码](minic/demos/prism/main.c) | [![视听入门](docs/media/starter.png)](docs/media/starter.mp4?raw=true)<br>**Starter** · 1028 B<br>[▶ 视听入门 · 8.5 秒](docs/media/starter.mp4?raw=true) · [源码](minic/demos/starter/main.c) |
+| ![Flux Gate](docs/media/flux.png)<br>**Flux Gate** · 2462 B · [Source](minic/demos/flux/main.c) | ![Infinity Engine](docs/media/infinity.png)<br>**Infinity Engine** · 3849 B · [Source](minic/demos/infinity/main.c) | ![Tidal Ark](docs/media/ark.png)<br>**Tidal Ark** · 4008 B · [Source](minic/demos/ark/main.c) |
+| ![Lumen](docs/media/lumen.png)<br>**Lumen** · 2011 B · [Source](minic/demos/lumen/main.c) | ![Basalt](docs/media/basalt.png)<br>**Basalt** · 1825 B · [Source](minic/demos/basalt/main.c) | ![Orbit](docs/media/orbit.png)<br>**Orbit** · 2012 B · [Source](minic/demos/orbit/main.c) |
+| ![Afterglow](docs/media/afterglow.png)<br>**Afterglow** · 2212 B · [Source](minic/demos/afterglow/main.c) | ![Prism](docs/media/prism.png)<br>**Prism** · 1905 B · [Source](minic/demos/prism/main.c) | ![Starter](docs/media/starter.png)<br>**Starter** · 1028 B · [Source](minic/demos/starter/main.c) |
 
-## 开发工作台
+<details>
+<summary>▶ Flux Gate · 15.2 s</summary>
 
-![Studio 中的 Flux Gate 源码和游戏画面](studio/ui.png)
+https://github.com/user-attachments/assets/fdbbe286-a9d1-46ee-aa6d-ab5b16e58e9f
 
-## 从源码开始
+</details>
 
-所有命令从含 `dev.ps1` 的仓库根目录执行。完整工作台面向 Windows x86-64。安装 Git、Node.js 22+、带 `py -3` 启动器的 Python 3、MinGW-w64 的 x86-64 GCC 和 curl.exe。使用 Windows PowerShell 5.1，无需 npm 安装。首次恢复依赖需要访问 GitHub。先关闭同一目录下正在运行的工作台和播放器。
+<details>
+<summary>▶ Infinity Engine · 24 s</summary>
+
+https://github.com/user-attachments/assets/7cd0486a-1d1e-4bc8-be75-ef3b3e861e70
+
+</details>
+
+<details>
+<summary>▶ Tidal Ark · 24 s</summary>
+
+https://github.com/user-attachments/assets/6972f81e-b5b3-4f7b-aae9-b0a4d51e3c0a
+
+</details>
+
+<details>
+<summary>▶ Lumen · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/564d5758-321a-411b-a310-6eb727109a20
+
+</details>
+
+<details>
+<summary>▶ Basalt · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/9ed631fb-a8a4-4738-a28e-86750f986bda
+
+</details>
+
+<details>
+<summary>▶ Orbit · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/dbcb9a16-bdd8-4192-a2db-9fc6e6e26a53
+
+</details>
+
+<details>
+<summary>▶ Afterglow · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/a487ea39-8fed-460a-9d82-3037451cd5b8
+
+</details>
+
+<details>
+<summary>▶ Prism · 4.3 s</summary>
+
+https://github.com/user-attachments/assets/aa9c2e6e-daee-404e-b5a9-0c729f038ef0
+
+</details>
+
+<details>
+<summary>▶ Starter · 8.5 s</summary>
+
+https://github.com/user-attachments/assets/357a2cd7-8a6e-415c-b416-3e5332da8892
+
+</details>
+
+
+## Build on Windows x86-64
+
+![The Studio source editor and Flux Gate preview](studio/ui.png)
+
+Install Git, Node.js 22 or later, Python 3 with the `py -3` launcher, MinGW-w64 GCC for x86-64, and `curl.exe`. Run these commands in Windows PowerShell 5.1. The first build needs GitHub access. No npm packages are required.
 
 ```powershell
+git clone https://github.com/mobius/db32-studio.git
+cd db32-studio
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dev.ps1 all
 .\DB32-Studio.exe
 ```
 
-| dev.ps1 参数 | 操作 |
+Close running copies of Studio and the player before rebuilding. Open only trusted projects. Run one Studio instance per checkout because background jobs share `studio/out/`.
+
+| Task for [dev.ps1](dev.ps1) | What it does |
 |---|---|
-| `setup` | 按 [dependencies.json](dependencies.json) 检出三个 Git 版本，校验 wgpu-native ZIP 和许可证，合并 CUI 源码，构建 TinyCC |
-| `build` | 复用本地依赖，生成宿主、播放器、游戏测试程序、Sunspin 和 10 个 Studio 项目的卡带 |
-| `test` | 在构建后运行编译器、库、工作台、游戏以及 C VM 与 WASM 的回归测试 |
-| `all` | 顺序执行 setup、build、test |
-| `cross` | 需额外安装 Zig。生成 Linux 静态 CLI 和 TinyCC 交叉目标，见下文 |
-| `package` | 构建和测试后生成本地开发包 `DB32-Game-Studio/`。已有同名目录时会停止，以保护里面的项目 |
+| `setup` | Fetch the revisions in [dependencies.json](dependencies.json), verify the wgpu-native release archive and license files, generate the CUI amalgamation and build TinyCC. Existing dependency checkouts with a different revision or tracked edits are left in place and setup stops. |
+| `build` | Build the hosts, player, game test, original assembly demo and all ten Studio cartridges with the local dependencies. |
+| `test` | Run compiler, library, editor workflow, game and reference-engine tests after the build. |
+| `all` | Run setup, build and test in sequence. |
+| `cross` | Build Linux command-line targets with Zig and TinyCC. Requires Zig on PATH. |
+| `package` | After building and testing, create a local development bundle in `DB32-Game-Studio/`. This refuses to overwrite an existing bundle. |
 
-已解压开发包可直接参阅 [Studio 使用手册](studio/README.md)。包内的依赖是为本地运行整理的子集。源码检出时请使用上面的恢复命令。远端版本和本地工作副本不一致时，setup 会停止，保留已有目录。
+## Play and edit
 
-## 先玩一局，再改游戏
+1. Select **flux → Run game** or run `Play-Flux.cmd`. The standalone player needs no Node.js once built.
+2. Press **Enter** to start. Steer with **A/D**, the arrow keys or a mouse drag. Hold **Space** to boost. Clear ten gates to win. **R** resets, **P** pauses and **Esc** exits. Losing focus pauses the game and clears held keys.
+3. Choose **+ Game** for a [collectible game template](minic/templates/game/main.c) or **New** for an audiovisual demo. Edit `main.c`, click **Build**, then press **F5**. Saving alone leaves the last built cartridge intact.
+4. Choose **Verify** to rebuild and compare the first 32 frames of RGB24 video and PCM16 audio with the reference VM. This check uses no input. The [game test](native/test_game.c) separately drives a full playthrough.
 
-- 双击 `Play-Flux.cmd` 或在 Studio 选择 **flux → Run game**。回车开始，A/D 或左右键移动，空格加速，也可按住鼠标左键拖动。穿过十道门通关。R 重置，P 暂停，Esc 退出。失焦时自动暂停。
-- **+ Game** 建立可拾取目标的模板。编辑 `main.c` 后按 **Build**，再按 **F5**。仅保存源码不会更新卡带。**New** 建立视听 Demo。
-- **Verify** 重新编译并比较前 32 帧 RGB24 和 PCM16。游戏的此项验证使用无输入状态。交互测试另由 [test_game.c](native/test_game.c) 驱动。
-- 已构建的游戏可单独运行，无需 Node.js。只打开可信项目，同一目录一次运行一个工作台，避免并发写入 `studio/out/`。
+## What comes from DemoBench and what we added
 
-| 源码入口 | 作用 |
+| Upstream technology | DB32 Studio implementation |
 |---|---|
-| [Flux Gate](minic/demos/flux/main.c) · [新游戏模板](minic/templates/game/main.c) | 2462 B 的过门游戏和 1279 B 的拾取示例 |
-| [Pelican Coast](minic/COAST.md) · [汇编版](demo.asm) | 对照程序化建模、相机、射线求交和声音合成 |
-| [Starter 与视听库](minic/DEMOS.md) · [Lumen](minic/demos/lumen/scene.c) · [Basalt](minic/demos/basalt/scene.c) | 练习 GPU 像素程序与 SPU 曲谱 |
-| [Tidal Ark](minic/demos/ark/README.md) · [Infinity Engine](minic/demos/infinity/README.md) | 长篇巡游。Studio 默认预览开头 512 帧，完整录制另需 FFmpeg |
-| [编译器](minic/README.md) · [原生公共接口](native/db32.h) · [工作台](studio/main.c) | 扩展语言、移植 VM 或调整界面 |
+| [Machine contract](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/machine.md), [GPU](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/gpu.md) and [SPU](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/spu.md) | Our [C11 interpreter](native/db32.c) implements CPU execution, grouped compute, video scanout and audio scheduling. [Regression tests](native/check.mjs) compare pixels and samples against the kit’s WASM engine. |
+| [Standard compression](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/packing.md) and [experimental compression](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/packing-research.md) | Our [MiniC compiler](minic/cc.mjs), [module expander](minic/library.mjs) and [kernel compiler](minic/compute.mjs) feed the upstream linker and packer. [Studio](studio/work.mjs) uses the experimental packer for Infinity Engine. DB32 permits a 4,096-byte payload. Studio counts the header toward the same limit. |
+| [CUI](https://github.com/yappologistic/CUI/tree/5f1f2f0439cbe31f2b42175553859ded51610ac4) and [wgpu-native v29.0.1.1](https://github.com/gfx-rs/wgpu-native/releases/tag/v29.0.1.1) | The [editor](studio/main.c) uses CUI widgets and software rasterization. Our [WebGPU layer](studio/present.c) presents the BGRA canvas. Use `--software` for GDI presentation. The VM executes DB32 graphics instructions on the CPU. |
+| [TinyCC](https://github.com/TinyCC/tinycc/tree/79ba990875c3c316f8cd06672896063e38f40887) and [Zig](https://ziglang.org/learn/overview/) | TinyCC builds the [Windows editor](studio/build.ps1). GCC builds the [real-time player and default batch renderer](native/build.ps1). Set `$env:DB32_TCC='1'` to switch the batch renderer to TinyCC. Cross-builds use TinyCC’s existing [ARM](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/arm-gen.c), [ARM64](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/arm64-gen.c) and [RISC-V](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/riscv64-gen.c) backends. |
+| [Windows waveOut](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/nf-mmeapi-waveoutwrite) and [Unicorn](https://www.unicorn-engine.org/) | The [game window](native/live.h) combines GDI display, queued audio and a 60 Hz loop. [Instruction-level tests](native/isa.py) call VM functions in Linux ELF binaries. |
 
-## 技术来源与本项目增补
+### Real-time input extension
 
-下表链接到实际采用的上游版本、规范或接口文档。依赖源码及预编译 DLL 不重复纳入本项目的 Git 索引。
+The [game library](minic/lib/game.h) supplies double buffering, palettes, clipped rectangles, 5×5 sprites and collision tests. [Game music](minic/lib/game_music.h) uses the DB32 SPU. See the [public C API](native/db32.h) for hosting.
 
-| 技术来源 | 上游提供 | 本项目实现 |
+After `db_load`, call `db_input(vm, mask, x, y)` on input changes and advance `db_frame` at 60 Hz. The host accumulates presses and releases between frames. Programs that never call `db_input` retain the original RAM behavior.
+
+| RAM address | MiniC expression | Value |
 |---|---|---|
-| [DemoBench 机器规范](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/machine.md) · [GPU](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/gpu.md) · [SPU](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/spu.md) | 指令集、内存映射、扫描时序和 WASM 参考引擎 | [C11 虚拟机](native/db32.c) 实现 CPU、分组计算、视频和音频调度。[对照测试](native/check.mjs) 逐像素、逐样本核对 |
-| [标准压缩](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/packing.md) · [研究压缩](https://github.com/janekm/demobench-agent-kit/blob/d70503df4478b030c61bf0d031b55afb99d84695/references/packing-research.md) | 汇编链接、压缩工具和解压桩 | [MiniC 前端](minic/cc.mjs)、[模块展开](minic/library.mjs)、[计算内核编译](minic/compute.mjs)、[构建与发布](studio/work.mjs)。Infinity 使用研究压缩。规范允许 4096 B 载荷，Studio 在发布前额外检查整个文件 |
-| [CUI](https://github.com/yappologistic/CUI/tree/5f1f2f0439cbe31f2b42175553859ded51610ac4) · [wgpu-native 官方 Release v29.0.1.1](https://github.com/gfx-rs/wgpu-native/releases/tag/v29.0.1.1) | 编辑器控件、软件光栅化以及 WebGPU C 接口 | [CUI 适配](studio/cui_tcc.c) 和 [WebGPU 呈现](studio/present.c) 将 BGRA 画布通过纹理和全屏三角形显示，支持 `--software` 回退。DB32 图形指令由 VM 运算 |
-| [TinyCC mob 镜像](https://github.com/TinyCC/tinycc/tree/79ba990875c3c316f8cd06672896063e38f40887) · [Zig 交叉编译](https://ziglang.org/learn/overview/) | TinyCC 已有 [ARM](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/arm-gen.c)、[ARM64](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/arm64-gen.c)、[RISC-V 64](https://github.com/TinyCC/tinycc/blob/79ba990875c3c316f8cd06672896063e38f40887/riscv64-gen.c) 后端 | [TinyCC 构建 Windows 工作台](studio/build.ps1)，[GCC 构建实时播放器](native/build.ps1) 和默认批量渲染器。设置 `$env:DB32_TCC='1'` 可切换后台 VM。Linux 交叉构建复用上游后端和 Zig 链接器 |
-| [Win32 waveOutWrite](https://learn.microsoft.com/en-us/windows/win32/api/mmeapi/nf-mmeapi-waveoutwrite) · [Unicorn](https://www.unicorn-engine.org/) | PCM 输出和多架构指令模拟 | [实时窗口](native/live.h) 使用 GDI、音频队列和 60 Hz 游戏循环。[指令测试](native/isa.py) 载入 ELF 直接调用 VM 函数 |
+| `0x2c000` | `load(pad, HELD)` | Currently held buttons |
+| `0x2c004` | `load(pad, PRESSED)` | Buttons pressed since the last frame |
+| `0x2c008` | `load(pad, RELEASED)` | Buttons released since the last frame |
+| `0x2c00c` | `load(pad, POINTER)` | Low byte X, next byte Y, 65535 outside the screen |
 
-### 游戏输入扩展
+The original WASM engine can verify output without input. Interactive play requires a host that implements this extension. The graphical editor and live player currently target Windows x86-64.
 
-[游戏库](minic/lib/game.h) 提供双缓冲、调色板、裁剪矩形、5×5 精灵和碰撞检测。[音乐模块](minic/lib/game_music.h) 复用 SPU 播放曲谱。交互是本项目的宿主扩展。调用 `db_load` 后，前端先调用 `db_input(vm, mask, x, y)`，再以 60 Hz 调用 `db_frame`。一次帧间的多次按下和释放会累积。没有调用输入 API 的程序不会被写入这段 RAM。
-
-| RAM 地址 | MiniC 读取方式 | 内容 |
-|---|---|---|
-| `0x2c000` | `load(pad, HELD)` | 当前按键位图 |
-| `0x2c004` | `load(pad, PRESSED)` | 帧间按下的键 |
-| `0x2c008` | `load(pad, RELEASED)` | 帧间释放的键 |
-| `0x2c00c` | `load(pad, POINTER)` | 低 8 位为 x，次低 8 位为 y，画面外为 65535 |
-
-原版 WASM 可以验证游戏在无输入时的视听输出。实时试玩需使用提供上述接口的宿主。当前图形工作台和实时窗口只在 Windows x86-64 提供。
-
-## 验证与移植
+## Verification and portability
 
 ```powershell
-# 在 build 后运行。全量音画对照需要更长时间
 node studio/work.mjs verify flux
 .\native\test_game.exe
 node native/check.mjs db32.exe --full
 
-# 可选。先完成 all，再安装 Zig 和 Python 测试依赖
+# Optional cross-build and emulation tests after the initial build
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dev.ps1 cross
 py -3 -m pip install --target native/test-tools unicorn==2.1.4 pyelftools==0.33
 py -3 native/isa.py --game
 py -3 native/isa.py --game --tiny
 ```
 
-- 默认回归逐项比较 9 张视听卡带各 16 帧的 RGB、PCM、调度次数和峰值 GPU ticks。加 `--full` 后 Lumen 和 Basalt 扩展到各 528 帧。结果在 `artifacts/native/`。Studio 测试故意输入语法错误和 4097 字节文件，用于验证失败回退，以最后的 PASS 和退出码为准。
-- Zig cc 构建 x86-64、ARM32 hard-float、ARM64 和 RISC-V 64 的静态 Linux CLI。TinyCC 另生成后三种架构的 VM 目标文件，交给 Zig 编译命令行入口并链接 musl。指令模拟检查 ELF 中的函数和游戏状态，不覆盖 Linux 启动、真机图形和音频驱动。
-- Linux 本机构建核心可运行 `cc -std=c11 -O3 -ffp-contract=off -fno-fast-math native/db32.c native/cli.c -lm -o native/db32`，再用 `./native/db32 minic/demos/flux/cart.db32 60 out.rgb out.wav` 离线运行已生成的卡带。
+The default regression checks 16 frames for each of nine demos, including RGB, PCM, dispatch counts and peak GPU ticks. The full run extends Lumen and Basalt to 528 frames each. Reports go to `artifacts/native/`. The Studio test intentionally triggers a syntax error and a 4,097-byte rejection to check rollback. Check the final PASS message and exit code.
 
-## 仓库与发行内容
+Zig builds static Linux CLIs for x86-64, ARM32 hard-float, ARM64 and RISC-V 64. For the last three, a second build uses TinyCC for the VM object and Zig for the CLI and musl link. The emulator tests exercise VM functions and game state. They do not test OS startup, device drivers or physical hardware.
 
-Git 保存源文件、锁定版本、构建脚本、文档、工作台截图及 docs/media 中的演示视频与预览图。生成的卡带、原始录制、缓存、依赖目录及发行包由 [.gitignore](.gitignore) 排除。开发包会复制本地项目和部分第三方源码、二进制及许可证，分享前请检查自建项目和各上游的再分发许可。CUI 见 `CUI/LICENSE`，TinyCC 见 `tinycc/COPYING`，wgpu-native 见 `wgpu/LICENSE.MIT` 和 `wgpu/LICENSE.APACHE`。DemoBench 工具包请按其[上游仓库](https://github.com/janekm/demobench-agent-kit)的使用条件处理。
+To render a previously built cartridge on Linux, run these commands from the repository root.
+
+```sh
+cc -std=c11 -O3 -ffp-contract=off -fno-fast-math native/db32.c native/cli.c -lm -o native/db32
+./native/db32 minic/demos/flux/cart.db32 60 out.rgb out.wav
+```
+
+## Further reading and distribution
+
+The detailed [Studio manual](studio/README.md), [MiniC guide](minic/README.md), [demo library guide](minic/DEMOS.md), [Sunspin notes](docs/SUNSPIN.md) and [Pelican Coast walkthrough](minic/COAST.md) are in Chinese. Studio previews the opening 512 frames of [Tidal Ark](minic/demos/ark/README.md) and [Infinity Engine](minic/demos/infinity/README.md). Full recording requires FFmpeg.
+
+[Local media](docs/media/) includes the tour and ten clips for offline viewing. Generated cartridges, raw captures, dependencies, caches and bundles are excluded by [.gitignore](.gitignore). A development bundle can include local projects, third-party source and binaries. Review redistribution terms before sharing it. See `CUI/LICENSE`, `tinycc/COPYING`, `wgpu/LICENSE.MIT`, `wgpu/LICENSE.APACHE` and the [upstream kit](https://github.com/janekm/demobench-agent-kit).
