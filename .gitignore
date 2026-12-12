@@ -40,3 +40,4 @@ __pycache__/
 /minic/demos/*/cart.asm
 /minic/demos/*/cart.json
 /minic/demos/infinity/player.html
+!/docs/media/*.mp4

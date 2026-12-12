@@ -2,11 +2,27 @@
 
 在同一个工作台里写 MiniC、生成 DB32 卡带、对照参考引擎并试玩。项目从 [Sunspin 鹈鹕骑行](docs/SUNSPIN.md) 的手写汇编起步，现有 **9 个 MiniC 视听项目和 1 个实时游戏**。Studio 限制每个卡带文件不超过 **4096 字节，含 32 字节头**。编译器、宿主、依赖和录制视频单独计算。
 
+## 演示画廊
+
+[![Sunspin 动画预览，鹈鹕沿海岸骑行](docs/media/sunspin.gif)](docs/media/sunspin.mp4?raw=true)
+
+**Sunspin · 海岸骑行**　3695 B　[▶ 观看 8.5 秒有声版](docs/media/sunspin.mp4?raw=true) · [画面静帧](docs/media/sunspin.png) · [MiniC 源码](minic/coast/main.c) · [原始汇编](demo.asm)
+
+点击下方图片或播放链接打开带音乐的 MP4。Flux Gate 展示自动试玩、碰撞、重开和通关。两部长篇各节选 24 秒，其余为一个完整循环。标注的字节数为卡带大小。
+
+| 实时与光影 | 空间与节奏 | 场景与入门 |
+| :---: | :---: | :---: |
+| [![穿越十道门](docs/media/flux.png)](docs/media/flux.mp4?raw=true)<br>**Flux Gate** · 2462 B<br>[▶ 穿越十道门 · 15.2 秒](docs/media/flux.mp4?raw=true) · [源码](minic/demos/flux/main.c) | [![无限引擎](docs/media/infinity.png)](docs/media/infinity.mp4?raw=true)<br>**Infinity Engine** · 3849 B<br>[▶ 无限引擎 · 24 秒](docs/media/infinity.mp4?raw=true) · [源码](minic/demos/infinity/main.c) | [![潮汐方舟](docs/media/ark.png)](docs/media/ark.mp4?raw=true)<br>**Tidal Ark** · 4008 B<br>[▶ 潮汐方舟 · 24 秒](docs/media/ark.mp4?raw=true) · [源码](minic/demos/ark/main.c) |
+| [![发光水母](docs/media/lumen.png)](docs/media/lumen.mp4?raw=true)<br>**Lumen** · 2011 B<br>[▶ 发光水母 · 8.5 秒](docs/media/lumen.mp4?raw=true) · [源码](minic/demos/lumen/main.c) | [![律动柱阵](docs/media/basalt.png)](docs/media/basalt.mp4?raw=true)<br>**Basalt** · 1825 B<br>[▶ 律动柱阵 · 8.5 秒](docs/media/basalt.mp4?raw=true) · [源码](minic/demos/basalt/main.c) | [![反射球体](docs/media/orbit.png)](docs/media/orbit.mp4?raw=true)<br>**Orbit** · 2012 B<br>[▶ 反射球体 · 8.5 秒](docs/media/orbit.mp4?raw=true) · [源码](minic/demos/orbit/main.c) |
+| [![落日山脊](docs/media/afterglow.png)](docs/media/afterglow.mp4?raw=true)<br>**Afterglow** · 2212 B<br>[▶ 落日山脊 · 8.5 秒](docs/media/afterglow.mp4?raw=true) · [源码](minic/demos/afterglow/main.c) | [![棱镜光环](docs/media/prism.png)](docs/media/prism.mp4?raw=true)<br>**Prism** · 1905 B<br>[▶ 棱镜光环 · 4.3 秒](docs/media/prism.mp4?raw=true) · [源码](minic/demos/prism/main.c) | [![视听入门](docs/media/starter.png)](docs/media/starter.mp4?raw=true)<br>**Starter** · 1028 B<br>[▶ 视听入门 · 8.5 秒](docs/media/starter.mp4?raw=true) · [源码](minic/demos/starter/main.c) |
+
+## 开发工作台
+
 ![Studio 中的 Flux Gate 源码和游戏画面](studio/ui.png)
 
 ## 从源码开始
 
-所有命令从含 `dev.ps1` 的 PelicanCoast 目录执行。完整工作台面向 Windows x86-64。安装 Git、Node.js 22+、带 `py -3` 启动器的 Python 3、MinGW-w64 的 x86-64 GCC 和 curl.exe。使用 Windows PowerShell 5.1，无需 npm 安装。首次恢复依赖需要访问 GitHub。先关闭同一目录下正在运行的工作台和播放器。
+所有命令从含 `dev.ps1` 的仓库根目录执行。完整工作台面向 Windows x86-64。安装 Git、Node.js 22+、带 `py -3` 启动器的 Python 3、MinGW-w64 的 x86-64 GCC 和 curl.exe。使用 Windows PowerShell 5.1，无需 npm 安装。首次恢复依赖需要访问 GitHub。先关闭同一目录下正在运行的工作台和播放器。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\dev.ps1 all
@@ -85,4 +101,4 @@ py -3 native/isa.py --game --tiny
 
 ## 仓库与发行内容
 
-Git 保存源文件、锁定版本、构建脚本、文档和两张界面示意图。生成的卡带、录制、缓存、依赖目录及发行包由 [.gitignore](.gitignore) 排除。开发包会复制本地项目和部分第三方源码、二进制及许可证，分享前请检查自建项目和各上游的再分发许可。CUI 见 `CUI/LICENSE`，TinyCC 见 `tinycc/COPYING`，wgpu-native 见 `wgpu/LICENSE.MIT` 和 `wgpu/LICENSE.APACHE`。DemoBench 工具包请按其[上游仓库](https://github.com/janekm/demobench-agent-kit)的使用条件处理。
+Git 保存源文件、锁定版本、构建脚本、文档、工作台截图及 docs/media 中的演示视频与预览图。生成的卡带、原始录制、缓存、依赖目录及发行包由 [.gitignore](.gitignore) 排除。开发包会复制本地项目和部分第三方源码、二进制及许可证，分享前请检查自建项目和各上游的再分发许可。CUI 见 `CUI/LICENSE`，TinyCC 见 `tinycc/COPYING`，wgpu-native 见 `wgpu/LICENSE.MIT` 和 `wgpu/LICENSE.APACHE`。DemoBench 工具包请按其[上游仓库](https://github.com/janekm/demobench-agent-kit)的使用条件处理。
